@@ -1,69 +1,57 @@
-# React + TypeScript + Vite
+# Proyecto: Ejercicios de React
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Este proyecto contiene tres ejercicios prácticos en React:
 
-Currently, two official plugins are available:
+## Ejercicio 1: Lista de Tareas
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Agregar nuevas tareas.
+- Marcar tareas como completadas.
+- Eliminar tareas.
+- Filtrar tareas (todas, completadas, pendientes).
 
-## Expanding the ESLint configuration
+## Ejercicio 2: Formulario de Contacto
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- Formulario con validación en tiempo real.
+- Manejo de errores.
+- Estados de carga.
+- Envío de datos.
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Ejercicio 3: Hook Personalizado `useTimer`
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+- Temporizador con funciones de pausar/reanudar.
+- Resetear el temporizador.
+- Ejecutar un callback al llegar a cero.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+---
+
+## Instalación de dependencias
+
+Puedes instalar las dependencias usando **pnpm** o **npm**:
+
+Con pnpm:
+
+```bash
+pnpm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Con npm:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
 ```
+
+## Cómo iniciar el proyecto
+
+Con pnpm:
+
+```bash
+pnpm run dev
+```
+
+Con npm:
+
+```bash
+npm run dev
+```
+
+Esto iniciará la aplicación en modo desarrollo. Abre [http://localhost:5173](http://localhost:5173) para verla en tu navegador (puerto por defecto de Vite).
