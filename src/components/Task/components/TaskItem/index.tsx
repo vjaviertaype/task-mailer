@@ -1,31 +1,14 @@
-import { motion } from 'motion/react';
+import type { Task } from '../../types/Task.type';
 
-type Tarea = {
-  id: number;
-  text: string;
-  completed: boolean;
-};
-
-type Props = {
-  item: Tarea;
+type TaskItemProps = {
+  item: Task;
   handleToggleComplete: (id: number) => void;
   handleDelete: (id: number) => void;
 };
 
-export default function TareaItem({
-  item,
-  handleToggleComplete,
-  handleDelete,
-}: Props) {
+function TaskItem({ item, handleToggleComplete, handleDelete }: TaskItemProps) {
   return (
-    <motion.li
-      key={item.id}
-      initial={{ opacity: 0, y: -10, scale: 0.95 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={{ opacity: 0, y: 10, scale: 0.95 }}
-      transition={{ duration: 0.25 }}
-      className="flex items-center justify-between bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 p-3 rounded-lg shadow-sm"
-    >
+    <li className="flex items-center justify-between bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 p-3 rounded-lg shadow-sm">
       <span
         onClick={() => handleToggleComplete(item.id)}
         className={`flex-1 cursor-pointer select-none transition ${
@@ -54,6 +37,8 @@ export default function TareaItem({
           Delete
         </button>
       </div>
-    </motion.li>
+    </li>
   );
 }
+
+export default TaskItem;

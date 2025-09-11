@@ -1,32 +1,26 @@
 import { useState } from 'react';
-import { AnimatePresence } from 'motion/react';
-import TaskInput from './components/TaskInput';
+import TaskInput from './components/TaskForm';
 import TaskItem from './components/TaskItem';
-
-type Tarea = {
-  id: number;
-  text: string;
-  completed: boolean;
-};
+import type { Task } from './types/Task.type';
 
 export default function Tareas() {
-  const [tarea, setTarea] = useState<string>('');
-  const [lista, setLista] = useState<Array<Tarea>>([]);
+  const [task, setTask] = useState<string>('');
+  const [list, setList] = useState<Task[]>([]);
 
-  const handleClear = () => setLista([]);
+  const handleClear = () => setList([]);
 
   const handleDelete = (id: number) =>
-    setLista(lista.filter((item) => item.id !== id));
+    setList(list.filter((item) => item.id !== id));
 
   const handleAdd = () => {
-    if (!tarea.trim()) return;
-    setLista([...lista, { id: Date.now(), text: tarea, completed: false }]);
-    setTarea('');
+    if (!task.trim()) return;
+    setList([...list, { id: Date.now(), text: task, completed: false }]);
+    setTask('');
   };
 
   const handleToggleComplete = (id: number) =>
-    setLista(
-      lista.map((item) =>
+    setList(
+      list.map((item) =>
         item.id === id ? { ...item, completed: !item.completed } : item
       )
     );
@@ -38,26 +32,24 @@ export default function Tareas() {
       </h2>
 
       <TaskInput
-        tarea={tarea}
-        setTarea={setTarea}
+        task={task}
+        setTask={setTask}
         handleAdd={handleAdd}
         handleClear={handleClear}
       />
 
       <ul className="space-y-3 transition">
-        <AnimatePresence>
-          {lista.map((item) => (
-            <TaskItem
-              key={item.id}
-              item={item}
-              handleToggleComplete={handleToggleComplete}
-              handleDelete={handleDelete}
-            />
-          ))}
-        </AnimatePresence>
+        {list.map((item) => (
+          <TaskItem
+            key={item.id}
+            item={item}
+            handleToggleComplete={handleToggleComplete}
+            handleDelete={handleDelete}
+          />
+        ))}
       </ul>
 
-      {lista.length > 0 && (
+      {list.length > 0 && (
         <p className="mt-4 text-sm text-gray-500 dark:text-gray-400 text-center">
           Haz clic en una tarea para marcarla como completada
         </p>
